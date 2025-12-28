@@ -1,0 +1,307 @@
+:root {
+    --bg-main: #0e0e11;
+    --bg-sec: #15151a;
+    --bg-soft: #1c1c22;
+
+    --white-main: #ffffff;
+    --white-soft: rgba(255,255,255,0.75);
+    --white-muted: rgba(255,255,255,0.45);
+
+    --glow:
+        0 0 6px rgba(255,255,255,0.35),
+        0 0 16px rgba(255,255,255,0.2),
+        0 0 28px rgba(255,255,255,0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background:
+        radial-gradient(circle at top left,
+            rgba(255,143,199,0.25),
+            transparent 40%),
+        radial-gradient(circle at bottom right,
+            rgba(255,79,163,0.25),
+            transparent 45%),
+        linear-gradient(
+            180deg,
+            #1a0b14,
+            #12070d 70%
+        );
+
+    color: #fff;
+    font-family: 'Righteous', sans-serif;
+    margin: 0;
+}
+
+
+/* ===============================
+   MENU
+=============================== */
+.menu {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20,20,25,0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50px;
+    padding: 12px 30px;
+    z-index: 1000;
+    box-shadow: var(--glow);
+}
+
+.menu ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    color: var(--white-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: var(--white-main);
+    text-shadow: var(--glow);
+}
+
+/* ===============================
+   SEÇÕES
+=============================== */
+section, header {
+    padding: 100px 10%;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: var(--white-main);
+    text-shadow: var(--glow);
+}
+
+/* ===============================
+   HERO / CAPA
+=============================== */
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.rec-text {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: var(--white-muted);
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.photo {
+    position: relative;
+    width: 240px;
+    height: 240px;
+}
+
+.photo::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,0.25),
+        transparent 70%
+    );
+    filter: blur(18px);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+}
+
+.perfil-info h1 {
+    font-size: 4rem;
+    margin: 0;
+    line-height: 1;
+    text-shadow: var(--glow);
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: var(--white-soft);
+}
+
+/* ÍCONES */
+.icons {
+    display: flex;
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.icon {
+    width: 40px;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+.icon:hover {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.4));
+}
+
+/* ===============================
+   CARDS / SERVIÇOS
+=============================== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.card,
+.portfolio-categoria {
+    background: linear-gradient(
+        160deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.015)
+    );
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    transition: 0.4s;
+}
+
+.card:hover,
+.portfolio-categoria:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--glow);
+}
+
+.card h3 {
+    margin-top: 0;
+    text-shadow: var(--glow);
+}
+
+/* ===============================
+   TIMELINE
+=============================== */
+.timeline .linha {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.timeline .item {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.timeline .ponto {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--white-main);
+    box-shadow: var(--glow);
+    margin-top: 8px;
+}
+
+.timeline .conteudo {
+    background: var(--bg-soft);
+    padding: 20px 25px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ===============================
+   PORTFÓLIO
+=============================== */
+.portfolio-bg {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+.portfolio-desc,
+.portfolio-msg {
+    color: var(--white-soft);
+    max-width: 700px;
+}
+
+.portfolio a {
+    color: var(--white-main);
+    text-decoration: none;
+    position: relative;
+}
+
+.portfolio a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 1px;
+    background: white;
+    transition: 0.3s;
+}
+
+.portfolio a:hover::after {
+    width: 100%;
+}
+
+/* ===============================
+   SCROLL ANIMATION
+=============================== */
+.hidden {
+    opacity: 1;
+    transform: none;
+}
+
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===============================
+   RESPONSIVO
+=============================== */
+@media (max-width: 768px) {
+    .perfil {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .perfil-info h1 {
+        font-size: 3rem;
+    }
+
+    section, header {
+        padding: 80px 8%;
+    }
+}
